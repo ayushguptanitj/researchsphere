@@ -1,0 +1,52 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.env
+# Harvest database (rebuilt automatically)
+server/data/harvest.db*
+server/data/*.migrated
+
+# Vite config bundling leftovers
+vite.config.ts.timestamp-*
+
+# Raw ScienceDirect special-issue captures (manual saves, never committed)
+server/data/raw/*
+!server/data/raw/README.md
+
+# Raw journal-finder captures (regenerate with: cd server && npm run probe:journals)
+server/data/journal-finder-probe/*/*-page.*
+server/data/journal-finder-probe/*/*-network.json
+server/data/journal-finder-probe/*/springer-journals.json
+server/data/journal-finder-probe/*/elsevier-journals.json
+
+# Generated local journal matching index + embedding model cache
+server/data/journal-match-index.json
+server/data/journal-match-model-cache/
+
+# OpenAlex source cache for IEEE link enrichment (rebuild: node scripts/enrichIeeeLinks.js)
+server/data/openalex-source-cache.json
+
+# Local Claude Code launch config
+.claude/

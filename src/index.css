@@ -1,0 +1,578 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  /* Light: warm paper, ink text, blue signal (darker blue keeps text contrast on white) */
+  :root {
+    --background: 60 9% 96%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 214 51% 47%;
+    --primary-foreground: 0 0% 100%;
+    --lime: 214 51% 47%;
+    --lime-foreground: 0 0% 100%;
+    --secondary: 60 6% 91%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 60 6% 92%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 214 51% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 5% 84%;
+    --input: 60 5% 84%;
+    --ring: 214 51% 47%;
+    --radius: 1rem;
+
+    --hero-gradient-from: 60 9% 96%;
+    --hero-gradient-via: 60 9% 94%;
+    --hero-gradient-to: 60 9% 96%;
+    --grid-line: 0 0% 7%;
+    --glow: 214 51% 47%;
+    --display-from: 0 0% 4%;
+    --display-to: 0 0% 42%;
+
+    --badge-blue: 214 95% 94%;
+    --badge-blue-foreground: 214 80% 38%;
+    --badge-green: 214 51% 47%;
+    --badge-green-foreground: 0 0% 100%;
+    --badge-purple: 260 70% 55%;
+    --badge-purple-foreground: 0 0% 100%;
+    --badge-orange: 32 95% 44%;
+    --badge-orange-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --warning: 38 92% 45%;
+    --info: 214 51% 47%;
+
+    /* Hero section tokens - blue palette */
+    --hero-bg: 220 14% 98%;
+    --hero-surface: 0 0% 100%;
+    --hero-border: 220 13% 90%;
+    --hero-border-hover: 220 13% 76%;
+    --hero-text: 220 20% 12%;
+    --hero-text-body: 220 12% 33%;
+    --hero-text-muted: 220 9% 42%;
+    --hero-accent: 214 51% 47%;
+    --hero-accent-foreground: 0 0% 100%;
+    --hero-accent-hover: 214 51% 40%;
+    --hero-accent-subtle: 214 65% 95%;
+    --hero-accent-subtle-border: 214 62% 90%;
+    --hero-accent-text: 215 54% 40%;
+  }
+
+  /* Dark: pure black canvas, charcoal cards, blue signal */
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 215 55% 68%;
+    --primary-foreground: 220 20% 8%;
+    --lime: 215 55% 68%;
+    --lime-foreground: 220 20% 8%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 215 55% 68%;
+    --accent-foreground: 220 20% 8%;
+    --destructive: 0 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 19%;
+    --input: 0 0% 19%;
+    --ring: 215 55% 68%;
+
+    --hero-gradient-from: 0 0% 0%;
+    --hero-gradient-via: 0 0% 4%;
+    --hero-gradient-to: 0 0% 0%;
+    --grid-line: 0 0% 100%;
+    --glow: 215 55% 68%;
+    --display-from: 0 0% 100%;
+    --display-to: 0 0% 58%;
+
+    --badge-blue: 215 39% 22%;
+    --badge-blue-foreground: 215 55% 76%;
+    --badge-green: 215 55% 68%;
+    --badge-green-foreground: 220 20% 8%;
+    --badge-purple: 260 70% 62%;
+    --badge-purple-foreground: 0 0% 100%;
+    --badge-orange: 32 90% 52%;
+    --badge-orange-foreground: 0 0% 4%;
+
+    --success: 142 71% 55%;
+    --warning: 38 92% 58%;
+    --info: 215 55% 68%;
+
+    /* Hero section tokens (dark mode) */
+    --hero-bg: 220 18% 7%;
+    --hero-surface: 220 16% 11%;
+    --hero-border: 220 13% 19%;
+    --hero-border-hover: 220 13% 28%;
+    --hero-text: 220 14% 96%;
+    --hero-text-body: 220 12% 74%;
+    --hero-text-muted: 220 10% 64%;
+    --hero-accent: 215 55% 68%;
+    --hero-accent-foreground: 220 20% 8%;
+    --hero-accent-hover: 215 55% 76%;
+    --hero-accent-subtle: 215 39% 22%;
+    --hero-accent-subtle-border: 215 39% 30%;
+    --hero-accent-text: 215 55% 76%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  .heading-display {
+    font-family: "Inter Tight", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Inter Tight", "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Gradient backgrounds */
+  .gradient-hero {
+    position: relative;
+    background-color: hsl(var(--hero-gradient-from));
+    background-image:
+      radial-gradient(
+        60% 55% at 50% 0%,
+        hsl(var(--glow) / 0.16) 0%,
+        transparent 70%
+      ),
+      linear-gradient(hsl(var(--grid-line) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line) / 0.05) 1px, transparent 1px);
+    background-size: auto, 40px 40px, 40px 40px;
+    background-position: 0 0, -1px -1px, -1px -1px;
+  }
+
+  .gradient-card {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.05) 0%,
+      hsl(var(--accent) / 0.05) 100%
+    );
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Animated gradient text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--accent)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: 0 8px 28px -12px hsl(var(--primary) / 0.35);
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--muted-foreground) / 0.1) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.6s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hero light fade-in on load only, honoring prefers-reduced-motion */
+  .hero-fade-in {
+    animation: heroFadeIn 0.4s ease-out forwards;
+  }
+
+  @keyframes heroFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-fade-in {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Subtle dotted-grid pattern behind the hero section. It dissolves toward the
+     edges and fades out completely at the bottom so the section melts into the
+     page background instead of ending on a hard line. */
+  .hero-pattern {
+    position: relative;
+    background-color: hsl(var(--background));
+  }
+
+  .hero-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(hsl(var(--hero-text) / 0.08) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    background-position: center center;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, black 15%, black 50%, transparent 95%),
+      radial-gradient(ellipse 70% 55% at 50% 42%, black 25%, transparent 85%);
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, black 15%, black 50%, transparent 95%),
+      radial-gradient(ellipse 70% 55% at 50% 42%, black 25%, transparent 85%);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+
+  .dark .hero-pattern::before {
+    background-image: radial-gradient(hsl(var(--hero-text) / 0.1) 1.25px, transparent 1.25px);
+  }
+
+  /* Reset inner input outlines/borders to prevent browser default focus rings */
+  .hero-search-input,
+  .hero-search-input:focus,
+  .hero-search-input:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Pulse animation for badges */
+  .pulse-badge {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+}
+
+@layer utilities {
+  .font-data {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-feature-settings: "zero" 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+/* ---------- ResearchSphere visual language (black / charcoal / blue) ---------- */
+@layer components {
+  /* Giant uppercase headline with a white-to-grey sheen, as in the reference design */
+  .display-xl {
+    font-family: "Inter Tight", sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    background: linear-gradient(100deg, hsl(var(--display-from)) 35%, hsl(var(--display-to)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .display-lg {
+    font-family: "Inter Tight", sans-serif;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    background: linear-gradient(100deg, hsl(var(--display-from)) 45%, hsl(var(--display-to)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Section label ("Our Services") */
+  .eyebrow {
+    @apply text-sm font-medium;
+    color: hsl(var(--primary));
+  }
+
+  .serif-accent {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+
+  /* Accent pill dropped inline into headlines */
+  .lime-chip {
+    @apply inline-flex items-center rounded-full px-[0.45em] align-middle;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    background: #E9F0FA;
+    color: #2F5D9E;
+    -webkit-text-fill-color: #2F5D9E;
+    box-shadow: 0 0 30px -6px rgba(59, 111, 182, 0.4);
+  }
+  .dark .lime-chip {
+    background: #22344D;
+    color: #9DBBE6;
+    -webkit-text-fill-color: #9DBBE6;
+    box-shadow: 0 0 30px -6px rgba(127, 166, 219, 0.4);
+  }
+
+  /* Outlined pill buttons ("View services", "Be a partner") */
+  .pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-5 py-2 text-sm font-medium transition-all duration-200;
+    border-color: hsl(var(--foreground) / 0.9);
+    color: hsl(var(--foreground));
+  }
+  .pill:hover {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  .pill-lime {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200;
+    background: #3B6FB6;
+    color: #FFFFFF;
+  }
+  .pill-lime:hover {
+    filter: brightness(1.06);
+    background: #335F9C;
+    box-shadow: 0 0 28px -6px rgba(59, 111, 182, 0.5);
+  }
+  .dark .pill-lime {
+    background: #7FA6DB;
+    color: #0B1320;
+  }
+  .dark .pill-lime:hover {
+    background: #9DBBE6;
+    box-shadow: 0 0 28px -6px rgba(127, 166, 219, 0.5);
+  }
+
+  /* Small rounded tag chips ("Ai", "robot") */
+  .tag-chip {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs;
+    background: hsl(var(--foreground) / 0.08);
+    color: hsl(var(--foreground) / 0.85);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Charcoal service card with an oversized ghost number */
+  .service-card {
+    @apply relative overflow-hidden rounded-2xl bg-card p-7 transition-all duration-300;
+    border: 1px solid hsl(var(--foreground) / 0.04);
+  }
+  .service-card:hover {
+    border-color: hsl(var(--primary) / 0.35);
+    transform: translateY(-2px);
+  }
+  .ghost-number {
+    @apply pointer-events-none absolute select-none font-normal leading-none;
+    font-family: "Inter Tight", sans-serif;
+    font-size: clamp(5rem, 9vw, 8.5rem);
+    letter-spacing: -0.06em;
+    color: transparent;
+    background: linear-gradient(180deg, hsl(var(--foreground) / 0.16), hsl(var(--foreground) / 0.03));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .icon-orb {
+    @apply flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full;
+    background: hsl(var(--background) / 0.6);
+    color: hsl(var(--primary));
+  }
+
+  /* Decorative hero tiles */
+  .tile-fiber {
+    background:
+      radial-gradient(circle at 70% 20%, hsl(var(--accent) / 0.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 30% 60%, hsl(var(--accent) / 0.8) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 55% 80%, hsl(0 0% 100% / 0.8) 0 1.5px, transparent 2.5px),
+      radial-gradient(120% 90% at 50% 110%, hsl(var(--accent) / 0.85), transparent 60%),
+      linear-gradient(160deg, hsl(230 60% 8%), hsl(230 70% 16%));
+  }
+  .tile-circuit {
+    background-color: hsl(216 40% 12%);
+    background-image:
+      linear-gradient(hsl(214 62% 70% / 0.18) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(214 62% 70% / 0.18) 1px, transparent 1px),
+      radial-gradient(circle, hsl(214 62% 70% / 0.6) 1.5px, transparent 2px);
+    background-size: 22px 22px, 22px 22px, 44px 44px;
+  }
+  .tile-lime {
+    background: radial-gradient(120% 120% at 0% 0%, #3B6FB6, #2F5D9E);
+    color: #FFFFFF;
+  }
+  .dark .tile-lime {
+    background: radial-gradient(120% 120% at 0% 0%, #4F7FBF, #2A4E86);
+    color: #FFFFFF;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(50% 45% at 50% 40%, hsl(var(--foreground) / 0.06), transparent 70%),
+      hsl(var(--background));
+  }
+
+  /* Infinite logo/source marquee */
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .float-slow {
+    animation: floaty 7s ease-in-out infinite;
+  }
+  .float-slower {
+    animation: floaty 9s ease-in-out infinite reverse;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--tilt, 0deg)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .float-slow, .float-slower {
+      animation: none;
+    }
+  }
+}
